@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const navLinks = [
   { name: "Home", href: "#home" },
@@ -13,6 +13,20 @@ const navLinks = [
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleEscape);
+
+    return () => {
+      window.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
 
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200/60 bg-white/75 shadow-[0_4px_30px_rgba(15,23,42,0.04)] backdrop-blur-2xl">
@@ -56,9 +70,9 @@ export default function Navbar() {
         {/* DESKTOP CTA */}
         <a
           href="#contact"
-          className="hidden items-center gap-2 rounded-full bg-linear-to-r from-blue-600 to-indigo-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-blue-500/20 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-500/30 lg:inline-flex"
+          className="group hidden items-center gap-2 rounded-full bg-linear-to-r from-blue-600 to-indigo-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-blue-500/20 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-500/30 lg:inline-flex"
         >
-          Let`s Talk;
+          Let&apos;s Talk
           <span className="transition-transform duration-300 group-hover:translate-x-1">
             ↗
           </span>
@@ -119,7 +133,7 @@ export default function Navbar() {
             onClick={() => setMenuOpen(false)}
             className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-linear-to-r from-blue-600 to-indigo-600 px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-500/20"
           >
-            Let`s Talk <span>↗</span>
+            Let&apos;s Talk <span>↗</span>
           </a>
         </div>
       </div>

@@ -72,18 +72,28 @@ export default function Services() {
   return (
     <section
       id="services"
+      aria-labelledby="services-heading"
       className="relative overflow-hidden bg-[#f5f7fc] py-24 sm:py-28"
     >
       {/* Background decorations */}
-      <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-blue-200/30 blur-[110px]" />
-      <div className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-indigo-200/30 blur-[110px]" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-blue-200/30 blur-[110px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-indigo-200/30 blur-[110px]"
+      />
 
       <div className="section-container relative z-10">
         {/* SECTION HEADER */}
         <div className="mx-auto max-w-3xl text-center">
           <div className="section-label justify-center">What I focus on</div>
 
-          <h2 className="mt-6 text-4xl font-black tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
+          <h2
+            id="services-heading"
+            className="mt-6 text-4xl font-black tracking-tight text-slate-900 sm:text-5xl lg:text-6xl"
+          >
             Skills that create <span className="gradient-text">value.</span>
           </h2>
 
@@ -92,7 +102,10 @@ export default function Services() {
             to support smarter and more effective ways of working.
           </p>
 
-          <div className="mx-auto mt-7 h-1.5 w-20 rounded-full bg-linear-to-r from-blue-600 to-cyan-400" />
+          <div
+            aria-hidden="true"
+            className="mx-auto mt-7 h-1.5 w-20 rounded-full bg-linear-to-r from-blue-600 to-cyan-400"
+          />
         </div>
 
         {/* SERVICE CARDS */}
@@ -108,12 +121,16 @@ export default function Services() {
                   src={service.image}
                   alt={service.alt}
                   fill
+                  quality={85}
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="object-cover transition duration-700 ease-out group-hover:scale-110"
                 />
 
                 {/* Dark gradient overlay */}
-                <div className="absolute inset-0 bg-linear-to-t from-slate-950/80 via-slate-950/10 to-transparent" />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-linear-to-t from-slate-950/80 via-slate-950/10 to-transparent"
+                />
 
                 {/* Number badge */}
                 <div className="absolute left-5 top-5 flex h-11 w-11 items-center justify-center rounded-xl border border-white/30 bg-white/15 text-sm font-extrabold text-white backdrop-blur-xl">
@@ -128,7 +145,10 @@ export default function Services() {
                 </div>
 
                 {/* Floating icon */}
-                <div className="absolute bottom-5 right-5 flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 text-xl text-white shadow-lg shadow-blue-950/20 transition duration-300 group-hover:-translate-y-2 group-hover:rotate-6">
+                <div
+                  aria-hidden="true"
+                  className="absolute bottom-5 right-5 flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 text-xl text-white shadow-lg shadow-blue-950/20 transition duration-300 group-hover:-translate-y-2 group-hover:rotate-6"
+                >
                   {service.icon}
                 </div>
               </div>
@@ -159,10 +179,10 @@ export default function Services() {
                 <div className="mt-7 border-t border-slate-100 pt-5">
                   <a
                     href="#contact"
-                    className="inline-flex items-center gap-2 text-sm font-bold text-blue-600 transition duration-300 hover:gap-4"
+                    className="inline-flex items-center gap-2 rounded-sm text-sm font-bold text-blue-600 transition duration-300 hover:gap-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
                   >
                     Discuss this service
-                    <span>↗</span>
+                    <span aria-hidden="true">↗</span>
                   </a>
                 </div>
               </div>
@@ -173,7 +193,7 @@ export default function Services() {
         {/* BOTTOM CTA */}
         <div className="mt-16 overflow-hidden rounded-[28px] bg-linear-to-r from-[#142d72] via-[#244fc7] to-[#4f46e5] px-7 py-10 text-center shadow-xl shadow-blue-900/15 sm:px-12 sm:py-14">
           <p className="text-xs font-bold uppercase tracking-[0.25em] text-blue-200">
-            Let`s work together
+            Let&apos;s work together
           </p>
 
           <h3 className="mx-auto mt-4 max-w-2xl text-3xl font-black tracking-tight text-white sm:text-4xl">
@@ -181,16 +201,16 @@ export default function Services() {
           </h3>
 
           <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-blue-100">
-            Let`s discuss how my developing digital and AI-related skills can
-            support your projects and business goals.
+            Let&apos;s discuss how my developing digital and AI-related skills
+            can support your projects and business goals.
           </p>
 
           <a
             href="#contact"
-            className="mt-8 inline-flex items-center gap-3 rounded-full bg-white px-7 py-4 text-sm font-extrabold text-blue-700 shadow-lg transition duration-300 hover:-translate-y-1 hover:bg-blue-50"
+            className="mt-8 inline-flex items-center gap-3 rounded-full bg-white px-7 py-4 text-sm font-extrabold text-blue-700 shadow-lg transition duration-300 hover:-translate-y-1 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
           >
             Get in Touch
-            <span>↗</span>
+            <span aria-hidden="true">↗</span>
           </a>
         </div>
       </div>
